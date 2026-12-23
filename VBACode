@@ -1,0 +1,250 @@
+Sub AutoInsurance()
+
+' Create containers
+Dim wsMulitpliers As Worksheet
+Dim wsAnswers As Worksheet
+Dim wsQuote As Worksheet
+Dim wsSetup As Worksheet
+Dim TotalMulti As Double
+Dim cell As Range
+
+' Make shortcuts - easier typing
+Set wsMultipliers = ThisWorkbook.Sheets("Multipliers")
+Set wsAnswers = ThisWorkbook.Sheets("Answers")
+Set wsQuote = ThisWorkbook.Sheets("Quote")
+Set wsSetup = ThisWorkbook.Sheets("Setup")
+TotalMultiplier = Application.WorksheetFunction.Product(wsSetup.Range("B2:H4"))
+
+'Clear contents of previous quote
+wsSetup.Cells.ClearContents
+wsQuote.Range("D14:D16").ClearContents
+
+'Set out base rate
+wsSetup.Range("K2").Value = 60
+
+'Setting values based on answers
+
+'Question 1
+Select Case wsQuote.Range("A3").Value
+    Case "Rural"
+        wsSetup.Range("B2").Value = wsMultipliers.Range("B2").Value
+    Case "Suburban"
+        wsSetup.Range("B2").Value = wsMultipliers.Range("C2").Value
+    Case "Coastal"
+        wsSetup.Range("B2").Value = wsMultipliers.Range("D2").Value
+    Case "Urban"
+        wsSetup.Range("B2").Value = wsMultipliers.Range("E2").Value
+End Select
+
+'Question 2
+Select Case wsQuote.Range("A6").Value
+    Case "Older Sedan"
+        wsSetup.Range("C2").Value = wsMultipliers.Range("C3").Value
+    Case "New SUV"
+        wsSetup.Range("C2").Value = wsMultipliers.Range("D3").Value
+    Case "Luxury Truck"
+        wsSetup.Range("C2").Value = wsMultipliers.Range("E3").Value
+End Select
+        
+'Question 3
+Select Case wsQuote.Range("A9").Value
+    Case "Pleasure"
+        wsSetup.Range("D2").Value = wsMultipliers.Range("B4").Value
+    Case "Short Commute"
+        wsSetup.Range("D2").Value = wsMultipliers.Range("C4").Value
+    Case "Long Commute"
+        wsSetup.Range("D2").Value = wsMultipliers.Range("D4").Value
+    Case "RideShare"
+        wsSetup.Range("D2").Value = wsMultipliers.Range("E4").Value
+End Select
+
+'Question 4
+Select Case wsQuote.Range("A12").Value
+    Case "0-5000"
+        wsSetup.Range("E2").Value = wsMultipliers.Range("B5").Value
+    Case "5000-12000"
+        wsSetup.Range("E2").Value = wsMultipliers.Range("C5").Value
+    Case "12000-15000"
+        wsSetup.Range("E2").Value = wsMultipliers.Range("D5").Value
+    Case "15000+"
+        wsSetup.Range("E2").Value = wsMultipliers.Range("E5").Value
+End Select
+
+'Question 5
+Select Case wsQuote.Range("A15").Value
+    Case "Own"
+        wsSetup.Range("F2").Value = wsMultipliers.Range("C6").Value
+    Case "Finance"
+        wsSetup.Range("F2").Value = wsMultipliers.Range("D6").Value
+    Case "Lease"
+        wsSetup.Range("F2").Value = wsMultipliers.Range("E6").Value
+End Select
+
+'Question 6
+Select Case wsQuote.Range("A18").Value
+    Case "Yes"
+        wsSetup.Range("G2").Value = wsMultipliers.Range("C7").Value
+    Case "No"
+        wsSetup.Range("G2").Value = wsMultipliers.Range("F7").Value
+End Select
+
+'Question 7
+'Value 1
+
+'Question 8
+Select Case wsQuote.Range("B6").Value
+    Case "Single"
+        wsSetup.Range("H4").Value = wsMultipliers.Range("D9").Value
+    Case "Married"
+        wsSetup.Range("H4").Value = wsMultipliers.Range("C9").Value
+End Select
+
+'Question 9
+Select Case wsQuote.Range("B9").Value
+    Case "College or Greater"
+        wsSetup.Range("B3").Value = wsMultipliers.Range("B10").Value
+    Case "High School or Less"
+        wsSetup.Range("B3").Value = wsMultipliers.Range("C10").Value
+End Select
+
+'Question 10
+Select Case wsQuote.Range("B12").Value
+    Case "Educator"
+        wsSetup.Range("C3").Value = wsMultipliers.Range("B11").Value
+    Case "Scientist"
+        wsSetup.Range("C3").Value = wsMultipliers.Range("C11").Value
+    Case "Other"
+        wsSetup.Range("C3").Value = wsMultipliers.Range("D11").Value
+End Select
+
+'Question 11
+Select Case wsQuote.Range("B15").Value
+    Case "Valid"
+        wsSetup.Range("D3").Value = wsMultipliers.Range("C12").Value
+    Case "Expired"
+        wsSetup.Range("D3").Value = wsMultipliers.Range("D12").Value
+End Select
+
+'Question 12
+Select Case wsQuote.Range("B18").Value
+    Case "0-7"
+        wsSetup.Range("E3").Value = wsMultipliers.Range("B13").Value
+    Case "7-15"
+        wsSetup.Range("E3").Value = wsMultipliers.Range("C13").Value
+    Case "15-45"
+        wsSetup.Range("E3").Value = wsMultipliers.Range("D13").Value
+    Case "45+"
+        wsSetup.Range("E3").Value = wsMultipliers.Range("E13").Value
+End Select
+
+'Question 13
+Select Case wsQuote.Range("C3").Value
+    Case "No"
+        wsSetup.Range("F3").Value = wsMultipliers.Range("C14").Value
+    Case "Yes"
+        wsSetup.Range("F3").Value = wsMultipliers.Range("D14").Value
+End Select
+
+'Question 14
+Select Case wsQuote.Range("C6").Value
+    Case "Licensed in USA"
+        wsSetup.Range("G3").Value = wsMultipliers.Range("B15").Value
+    Case "Licensed in Canada"
+        wsSetup.Range("G3").Value = wsMultipliers.Range("C15").Value
+    Case "Licensed outside USA or Canada "
+        wsSetup.Range("G3").Value = wsMultipliers.Range("D15").Value
+    Case "No License"
+        wsSetup.Range("G3").Value = wsMultipliers.Range("E15").Value
+End Select
+
+'Question 15
+Select Case wsQuote.Range("C9").Value
+    Case "No"
+        wsSetup.Range("H3").Value = wsMultipliers.Range("C16").Value
+    Case "1 Claim  at Fault/Accident"
+        wsSetup.Range("H3").Value = wsMultipliers.Range("D16").Value
+    Case "Two or More"
+        wsSetup.Range("H3").Value = wsMultipliers.Range("E16").Value
+End Select
+
+'Question 16
+Select Case wsQuote.Range("C12").Value
+    Case "No"
+        wsSetup.Range("H2").Value = wsMultipliers.Range("C17").Value
+    Case "Yes"
+        wsSetup.Range("H2").Value = wsMultipliers.Range("D17").Value
+End Select
+
+'Question 17
+Select Case wsQuote.Range("C15").Value
+    Case "No"
+        wsSetup.Range("B4").Value = wsMultipliers.Range("C18").Value
+    Case "Yes"
+        wsSetup.Range("B4").Value = wsMultipliers.Range("D18").Value
+End Select
+
+'Question 18
+Select Case wsQuote.Range("C18").Value
+    Case "No"
+        wsSetup.Range("C4").Value = wsMultipliers.Range("C19").Value
+    Case "Yes"
+        wsSetup.Range("C4").Value = wsMultipliers.Range("D19").Value
+End Select
+
+'Question 19
+Select Case wsQuote.Range("D3").Value
+    Case "Combining"
+        wsSetup.Range("D4").Value = wsMultipliers.Range("B20").Value
+    Case "Not Combining"
+        wsSetup.Range("D4").Value = wsMultipliers.Range("C20").Value
+End Select
+
+'Question 20
+Select Case wsQuote.Range("D6").Value
+    Case "No"
+        wsSetup.Range("E4").Value = wsMultipliers.Range("C21").Value
+    Case "Yes"
+        wsSetup.Range("E4").Value = wsMultipliers.Range("D21").Value
+End Select
+
+'Question 21
+Select Case wsQuote.Range("D9").Value
+    Case "30/60/15"
+        wsSetup.Range("F4").Value = wsMultipliers.Range("B22").Value
+    Case "50/100/50"
+        wsSetup.Range("F4").Value = wsMultipliers.Range("C22").Value
+    Case "100/300/100"
+        wsSetup.Range("F4").Value = wsMultipliers.Range("D22").Value
+    Case "250/500/250"
+        wsSetup.Range("F4").Value = wsMultipliers.Range("E22").Value
+End Select
+
+'Question 22
+Select Case wsQuote.Range("D12").Value
+    Case "Liability Only"
+        wsSetup.Range("G4").Value = wsMultipliers.Range("C23").Value
+    Case "Liability and Uninsured Motorist"
+        wsSetup.Range("G4").Value = wsMultipliers.Range("D23").Value
+    Case "Full Coverage Including Comprehensive"
+        wsSetup.Range("G4").Value = wsMultipliers.Range("E23").Value
+End Select
+
+'Check for empty cells
+For Each cell In wsSetup.Range("B2:H4")
+    If Trim(CStr(cell.Value)) = "" Then
+    MsgBox "All questions must be answered for an accurate estimate."
+    Exit Sub
+End If
+Next cell
+
+'Gather our multipliers and our base rate
+wsSetup.Range("K3").Value = TotalMultiplier * wsSetup.Range("K2").Value
+wsSetup.Range("K4").Value = wsSetup.Range("K3").Value * 12 * 0.9
+
+'Take price and give to customer
+wsQuote.Range("D14").Value = "Thank you, your options are"
+wsQuote.Range("D15").Value = Round(wsSetup.Range("K4").Value, 2) & "  Paid once yearly"
+wsQuote.Range("D16").Value = "or monthly payments of  " & Round(wsSetup.Range("K3").Value, 2)
+
+
+End Sub
